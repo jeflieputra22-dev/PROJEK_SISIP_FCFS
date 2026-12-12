@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Scheduling Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<nav>
+  <b>CPU Scheduling Simulator</b>
+  <button data-page="home" class="on">Dashboard</button>
+  <button data-page="materi">Materi</button>
+  <button data-page="sim">Simulasi</button>
+  <button data-page="banding">Perbandingan</button>
+</nav>
+<main>
+<section id="home" class="on">
+  <div class="hero">
+    <h1>CPU Scheduling Simulator</h1>
+    <p>Penjadwalan CPU adalah cara sistem operasi menentukan proses mana yang memakai CPU lebih dulu. Ini contoh hasil SJF dari Simulasi 2.</p>
+    <div class="scroll"><div class="gantt"><div class="blk" style="flex:2 0 0"><div style="background:#0b7f6a">P2</div><small><span>0</span><span>2</span></small></div><div class="blk" style="flex:3 0 0"><div style="background:#c2410c">P4</div><small><span>2</span><span>5</span></small></div><div class="blk" style="flex:5 0 0"><div style="background:#1d6fb8">P3</div><small><span>5</span><span>10</span></small></div><div class="blk" style="flex:7 0 0"><div style="background:#be3768">P1</div><small><span>10</span><span>17</span></small></div></div></div>
+    <button onclick="show('sim')">Mulai simulasi</button>
+  </div>
+  <div class="card"><h2>Tujuan pembelajaran</h2>Memahami cara kerja FCFS dan SJF Non-Preemptive, mengenali CPU Idle, serta menghitung CT, TAT, dan WT.</div>
+  <div class="grid">
+    <div class="card"><h2>FCFS</h2>Proses yang datang lebih dulu dilayani lebih dulu.</div>
+    <div class="card"><h2>SJF</h2>Proses tersedia dengan burst time terpendek dilayani lebih dulu.</div>
+  </div>
+</section>
+
+<section id="materi"><h1>Materi pembelajaran</h1><div id="isiMateri"></div></section>
+
+<section id="sim">
+  <h1>Simulasi</h1>
+  <div class="card noprint">
+    <div class="row">
+      <select id="kasus" onchange="muat()" aria-label="Studi kasus"></select>
+      <select id="algo" onchange="bersih()" aria-label="Algoritma"><option>FCFS</option><option>SJF</option></select>
+    </div>
+    <p id="cerita"></p>
+    <div class="scroll"><table><thead><tr><th>Proses</th><th>AT</th><th>BT</th><th>Aksi</th></tr></thead><tbody id="input"></tbody></table></div>
+    <div class="row">
+      <button onclick="tambah()">Tambah proses</button>
+      <button onclick="muat()">Reset data</button>
+      <button class="primary" onclick="jalankan()">Jalankan simulasi</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+  <div id="hasil"></div>
+</section>
+
+<section id="banding">
+  <h1>Perbandingan FCFS dan SJF</h1>
+  <p>Memakai data yang sedang ada di menu Simulasi.</p>
+  <div id="isiBanding"></div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
